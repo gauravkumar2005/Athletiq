@@ -1,0 +1,160 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id           String   @id @default(uuid())
+  name         String
+  slug         String   @unique
+  logoUrl      String?
+  primaryColor String?  @default("#1F4E5F")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  users        User[]
+  applicants   Applicant[]
+  requirements JobRequirement[]
+  emailSettings EmailSettings?
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  COMPANY_ADMIN
+  HR
+}
+
+model User {
+  id           String    @id @default(uuid())
+  companyId    String?
+  company      Company?  @relation(fields: [companyId], references: [id])
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(HR)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+}
+
+enum ApplicantStatus {
+  APPLIED
+  RESUME_REVIEWED
+  SHORTLISTED
+  INTERVIEW
+  DEMO_CLASS
+  OFFER_SENT
+  JOINED
+  REJECTED
+  HOLD
+}
+
+model Applicant {
+  id        String   @id @default(uuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id])
+
+  passwordHash String?
+  resetToken       String?
+  resetTokenExpiry DateTime?
+
+  // Personal
+  fullName    String
+  fatherName  String?
+  gender      String?
+  dob         DateTime?
+  phone       String
+  whatsapp    String?
+  email       String
+  address     String?
+  city        String?
+  state       String?
+  pin         String?
+  nationality String?
+  languages   String?
+
+  // Professional
+  primarySport          String?
+  secondarySport        String?
+  playingExperience     String?
+  coachingExperience    String?
+  highestQualification  String?
+  certifications        String?
+  currentEmployer       String?
+  currentSalary         String?
+  expectedSalary        String?
+  noticePeriod          String?
+  preferredLocations    String?
+  availability          String?
+  willingToRelocate     Boolean? @default(false)
+
+  // Documents
+  resumeUrl String?
+  photoUrl  String?
+
+  status    ApplicantStatus @default(APPLIED)
+  source    String?
+
+  appliedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model JobRequirement {
+  id                 String   @id @default(uuid())
+  companyId          String
+  company            Company  @relation(fields: [companyId], references: [id])
+  title              String
+  sport              String
+  location           String
+  experienceRequired String
+  description        String?
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+}
+
+model AISettings {
+  id               String   @id @default(cuid())
+  extractionPrompt String?  @db.Text
+  modelName        String?  @default("gpt-4o-mini")
+  isEnabled        Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+}
+
+model EmailSettings {
+  id        String  @id @default(uuid())
+  companyId String  @unique
+  company   Company @relation(fields: [companyId], references: [id])
+
+  senderName   String?
+  replyToEmail String?
+
+  sendOnApplied      Boolean @default(true)
+  appliedSubject     String  @default("We received your application")
+  appliedBody        String  @default("Hi {{name}}, thank you for applying to {{company}}. Our team will review your profile and get back to you soon.")
+
+  sendOnShortlisted  Boolean @default(true)
+  shortlistedSubject String  @default("You have been shortlisted")
+  shortlistedBody    String  @default("Hi {{name}}, great news! You have been shortlisted by {{company}}. We will contact you with the next steps.")
+
+  sendOnRejected     Boolean @default(false)
+  rejectedSubject    String  @default("Update on your application")
+  rejectedBody       String  @default("Hi {{name}}, thank you for your interest in {{company}}. Unfortunately, we will not be moving forward with your application at this time.")
+
+  updatedAt DateTime @updatedAt
+}
+
+model SystemSettings {
+  id                    String   @id @default(uuid())
+  platformName          String   @default("Coach Inventory")
+  supportEmail          String?
+  maintenanceMode       Boolean  @default(false)
+  allowNewOrganizations Boolean  @default(true)
+  maxUploadSizeMB       Int      @default(5)
+  updatedAt             DateTime @updatedAt
+}
