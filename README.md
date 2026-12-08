@@ -80,7 +80,7 @@ The platform manages structured coach information, including:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/coach-inventory-platform.git
+git clone https://github.com/gauravkumar2005/Athletiq
 ```
 
 ### 2. Navigate to the Project Directory
