@@ -1,36 +1,199 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🚀 Coach Inventory Platform
 
-## Getting Started
+A centralized coach inventory and recruitment management platform built with **Next.js** that helps sports organizations collect, manage, organize, and search coach profiles through a structured digital system.
 
-First, run the development server:
+[![Next.js](https://img.shields.io/badge/Next.js-Black?logo=next.js&logoColor=white)](https://nextjs.org/) [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/) [![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io/)
+
+## 🌐 Live Demo
+
+🔗 **Demo:** [https://your-demo-link.vercel.app](https://your-demo-link.vercel.app)
+
+## ✨ Features
+
+- 🔐 User Authentication (Login & Signup)
+- 🏢 Multi-Tenant Organization Management
+- 📝 Structured Coach Registration
+- 👤 Coach Profile Management
+- 🏅 Sports & Specialization Management
+- 🔍 Search and Filter Coaches
+- 📊 Organization Dashboard
+- 📄 Resume and Document Upload
+- ☁️ Cloud-Based Document Storage
+- 📱 Fully Responsive Design
+- 🎯 Centralized Coach Inventory Management
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- Next.js
+- React.js
+- Tailwind CSS
+- JavaScript
+
+### Backend
+
+- Next.js API Routes
+- Node.js
+
+### Database & Storage
+
+- PostgreSQL
+- Prisma ORM
+- Supabase Storage
+
+### Deployment
+
+- Vercel
+- GitHub
+
+## 📋 Coach Information
+
+The platform manages structured coach information, including:
+
+- Personal Details
+- Contact Information
+- Sports & Specializations
+- Educational Qualifications
+- Coaching Certifications
+- Years of Experience
+- Current Employer
+- Current & Expected Salary
+- Preferred Job Type
+- Preferred Locations
+- Resume / CV
+- Profile Photograph
+- Certificates
+
+## 📂 Main Modules
+
+- Dashboard
+- Organization Management
+- Coach Registration
+- Coach Inventory
+- Coach Profiles
+- Search & Filtering
+- Document Management
+
+## ⚙️ Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/coach-inventory-platform.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd coach-inventory-platform
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the root directory and add the required environment variables.
+
+```env
+DATABASE_URL="your_database_url"
+DIRECT_URL="your_direct_database_url"
+JWT_SECRET="your_jwt_secret"
+SUPABASE_URL="your_supabase_url"
+SUPABASE_SERVICE_ROLE_KEY="your_supabase_service_role_key"
+```
+
+### 5. Generate Prisma Client
+
+```bash
+npx prisma generate
+```
+
+### 6. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+coach-inventory-platform/
+│
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+│
+├── public/
+│
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── dashboard/
+│   │   ├── coaches/
+│   │   └── ...
+│   │
+│   ├── components/
+│   └── lib/
+│
+├── .env
+├── prisma.config.ts
+├── package.json
+└── README.md
+```
 
-## Learn More
+## 🔮 Future Enhancements
 
-To learn more about Next.js, take a look at the following resources:
+- 🌐 Embeddable Coach Registration Widget
+- 🔗 Public Coach Inventory API
+- 🤖 AI-Powered Resume Parsing
+- 🎯 Smart Coach Matching
+- 📧 Automated Email Notifications
+- 📊 Advanced Recruitment Analytics
+- 🔐 Role-Based Access Control
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🤝 Contributing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Contributions are welcome.
 
-## Deploy on Vercel
+1. Fork the repository.
+2. Create a new branch.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+git checkout -b feature/your-feature-name
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Commit your changes.
+
+```bash
+git commit -m "Add your feature"
+```
+
+4. Push to your branch.
+
+```bash
+git push origin feature/your-feature-name
+```
+
+5. Open a Pull Request.
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 👨‍💻 Author
+
+**Gaurav Kumar**
+
+- GitHub: [https://github.com/YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+- LinkedIn: [https://linkedin.com/in/YOUR_LINKEDIN](https://linkedin.com/in/YOUR_LINKEDIN)
+
+---
+
+Built with ❤️ using Next.js and modern web technologies.
