@@ -6,7 +6,7 @@ A centralized coach inventory and recruitment management platform built with **N
 
 ## 🌐 Live Demo
 
-🔗 **Demo:** [https://your-demo-link.vercel.app](https://your-demo-link.vercel.app)
+🔗 **Demo:** [https://athletiq-gules.vercel.app/](https://your-demo-link.vercel.app)
 
 ## ✨ Features
 
